@@ -202,7 +202,7 @@ def main():
     
     ingestion.run_ingestion(source_path)
     
-    print("✅ Lab 2 - Data ingestion completed successfully")
+    print("Lab 2 - Data ingestion completed successfully")
     print("Next: Run 03_create_semantic_models.py to build business intelligence models")
 
 if __name__ == "__main__":

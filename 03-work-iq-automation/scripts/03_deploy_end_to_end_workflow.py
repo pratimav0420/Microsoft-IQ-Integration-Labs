@@ -376,13 +376,13 @@ class WorkflowOrchestrator:
         print("="*60)
         
         for component, check in validation_checks.items():
-            status_icon = "✅" if check["status"] in ["passed", "configured"] else "❌"
+            status_icon = "PASSED" if check["status"] in ["passed", "configured"] else "FAILED"
             print(f"{status_icon} {check['description']}: {check['details']}")
             
-        print(f"\\n📊 Overall Status: {validation_results['overall_status']}")
+        print(f"\nOverall Status: {validation_results['overall_status']}")
         
         if validation_results["recommendations"]:
-            print("\\n💡 Recommendations:")
+            print("\nRecommendations:")
             for rec in validation_results["recommendations"]:
                 print(f"   • {rec}")
                 
@@ -391,38 +391,38 @@ class WorkflowOrchestrator:
 
 def main():
     """Main execution function."""
-    print("🚀 Lab 3: Work IQ Automation - End-to-End Workflow Deployment")
+    print("Lab 3: Work IQ Automation - End-to-End Workflow Deployment")
     print("="*65)
     
     try:
         orchestrator = WorkflowOrchestrator()
         
         # Step 1: Load integration data from Labs 1-2
-        print("\\n📊 Step 1: Loading Lab Integration Data")
+        print("\nStep 1: Loading Lab Integration Data")
         integration_data = orchestrator.load_lab_integration_data()
         
         # Step 2: Create workflow rules based on actual data
-        print("\\n🔄 Step 2: Creating Business Process Rules")
+        print("\nStep 2: Creating Business Process Rules")
         workflow_rules = orchestrator.create_business_process_rules(integration_data)
         
         # Step 3: Deploy integration logic
-        print("\\n🔗 Step 3: Deploying Integration Logic")  
+        print("\nStep 3: Deploying Integration Logic")  
         integration_config = orchestrator.deploy_integration_logic(integration_data, workflow_rules)
         
         # Step 4: Create email templates
-        print("\\n📧 Step 4: Creating Email Templates")
+        print("\nStep 4: Creating Email Templates")
         email_templates = orchestrator.create_email_templates()
         
         # Step 5: Validate complete workflow
-        print("\\n✅ Step 5: Validating End-to-End Workflow")
+        print("\nStep 5: Validating End-to-End Workflow")
         validation_results = orchestrator.validate_end_to_end_workflow(integration_data, workflow_rules, integration_config)
         
-        print(f"\\n🎯 Lab 3 Workflow Deployment Complete!")
+        print(f"\nLab 3 Workflow Deployment Complete!")
         print(f"Status: {validation_results['overall_status']}")
         print(f"Next: Proceed to Lab 4 for unified enterprise integration")
         
     except Exception as e:
-        print(f"❌ Workflow deployment failed: {str(e)}")
+        print(f"FAILED: Workflow deployment failed: {str(e)}")
         logger.error(f"Deployment error: {str(e)}")
 
 if __name__ == "__main__":

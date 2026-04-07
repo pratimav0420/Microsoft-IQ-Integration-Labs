@@ -83,7 +83,7 @@ class GraphPermissionsManager:
     
     async def test_graph_connection(self):
         """Test Graph API connectivity and basic operations"""
-        print("🔗 Testing Microsoft Graph API connection...")
+        print("Testing Microsoft Graph API connection...")
         
         try:
             # Test basic user profile access
@@ -144,7 +144,7 @@ class GraphPermissionsManager:
             }
         }
         
-        print("🏗️  Microsoft Graph App Registration Setup:")
+        print("Microsoft Graph App Registration Setup:")
         print(json.dumps(setup_steps, indent=2))
         return setup_steps
     
@@ -220,7 +220,7 @@ class GraphPermissionsManager:
         }
         
         # TODO: Implement actual validation checks
-        print("📝 Work IQ readiness checklist:")
+        print("Work IQ readiness checklist:")
         for check, description in checklist.items():
             print(f"   □ {description}")
             
@@ -240,11 +240,11 @@ async def main():
         permissions = graph_manager.get_required_permissions()
         
         # Provide setup instructions
-        print("\\n🏗️  Step 2: App Registration Setup")
+        print("\nStep 2: App Registration Setup")
         setup_instructions = graph_manager.setup_app_registration_instructions()
         
         # Test Graph connection (if credentials exist)
-        print("\\n🔗 Step 3: Connection Test")
+        print("\nStep 3: Connection Test")
         if graph_manager.client_id and graph_manager.client_secret:
             connection_ok = await graph_manager.test_graph_connection()
         else:

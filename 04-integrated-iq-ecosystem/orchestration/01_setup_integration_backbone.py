@@ -272,9 +272,9 @@ class IntegrationBackbone:
             if Path(config_file).exists():
                 with open(config_file, 'r') as f:
                     config = json.load(f)
-                    validation_results[config_file] = f"✅ Configuration ready ({len(config)} components)"
+                    validation_results[config_file] = f"Configuration ready ({len(config)} components)"
             else:
-                validation_results[config_file] = "❌ Configuration missing"
+                validation_results[config_file] = "Configuration missing"
                 
         for config_file, status in validation_results.items():
             logger.info(f"{Path(config_file).name}: {status}")
@@ -290,7 +290,7 @@ class IntegrationBackbone:
         if missing_vars:
             logger.warning(f"Missing environment variables: {', '.join(missing_vars)}")
         else:
-            logger.info("✅ All required environment variables configured")
+            logger.info("All required environment variables configured")
 
 def main():
     """Main execution function."""
@@ -303,7 +303,7 @@ def main():
     backbone.setup_security_infrastructure()
     backbone.validate_infrastructure_readiness()
     
-    print("✅ Lab 4 - Integration backbone setup completed successfully")
+    print("Lab 4 - Integration backbone setup completed successfully")
     print("Next: Run 02_deploy_unified_api_gateway.py to establish centralized API access")
 
 if __name__ == "__main__":

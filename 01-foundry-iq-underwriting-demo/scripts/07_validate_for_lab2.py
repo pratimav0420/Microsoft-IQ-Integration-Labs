@@ -47,7 +47,7 @@ class Lab1Validator:
                     logger.error(f"Account {i} missing required fields: {missing_fields}")
                     return False
                     
-            logger.info(f"✅ Validated {len(accounts)} submission records")
+            logger.info(f"Validated {len(accounts)} submission records")
             return True
             
         except Exception as e:
@@ -77,7 +77,7 @@ class Lab1Validator:
                         return False
                     decision_count += 1
                     
-            logger.info(f"✅ Validated {decision_count} agent decision records")
+            logger.info(f"Validated {decision_count} agent decision records")
             return True
             
         except Exception as e:
@@ -129,7 +129,7 @@ class Lab1Validator:
         with open(summary_file, 'w') as f:
             json.dump(integration_summary, f, indent=2)
             
-        logger.info(f"✅ Lab 2 integration summary created: {summary_file}")
+        logger.info(f"Lab 2 integration summary created: {summary_file}")
         return integration_summary
         
     def run_validation(self):
@@ -145,19 +145,19 @@ class Lab1Validator:
         
         # Report status
         if submissions_ok and decisions_ok:
-            print("✅ Lab 1 validation PASSED")
-            print("🔗 Ready for Lab 2: Fabric IQ Analytics")
-            print(f"📊 {summary['submissions']['count']} submissions and {summary['agent_decisions']['count']} decisions available")
+            print("PASSED: Lab 1 validation")
+            print("Ready for Lab 2: Fabric IQ Analytics")
+            print(f"Data available: {summary['submissions']['count']} submissions and {summary['agent_decisions']['count']} decisions")
         elif submissions_ok:
-            print("⚠️  Lab 1 validation PARTIAL")
-            print("✅ Submissions data validated")
-            print("❌ Agent decisions missing - run 06_run_demo_queries.py")
-            print("🔗 Can proceed to Lab 2 with synthetic data")
+            print("PARTIAL: Lab 1 validation")
+            print("VALIDATED: Submissions data")
+            print("MISSING: Agent decisions - run 06_run_demo_queries.py")
+            print("NOTE: Can proceed to Lab 2 with synthetic data")
         else:
-            print("❌ Lab 1 validation FAILED")
+            print("FAILED: Lab 1 validation")
             print("Run Lab 1 setup scripts first")
             
-        print(f"\n📁 Integration summary: {self.outputs_path / 'lab2_integration_summary.json'}")
+        print(f"\nIntegration summary: {self.outputs_path / 'lab2_integration_summary.json'}")
 
 def main():
     """Main execution function."""

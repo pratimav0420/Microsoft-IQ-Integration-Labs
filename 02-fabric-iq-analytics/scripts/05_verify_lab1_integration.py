@@ -50,7 +50,7 @@ class Lab2DataFlowVerifier:
                     accounts = json.load(f)
                 integration_status["submissions_available"] = True
                 integration_status["submissions_count"] = len(accounts)
-                logger.info(f"✅ Found {len(accounts)} submission records")
+                logger.info(f"Found {len(accounts)} submission records")
             except Exception as e:
                 logger.error(f"Error reading submissions: {e}")
         
@@ -65,7 +65,7 @@ class Lab2DataFlowVerifier:
                         decision_count += 1
                 integration_status["agent_decisions_available"] = True
                 integration_status["decisions_count"] = decision_count
-                logger.info(f"✅ Found {decision_count} agent decision records")
+                logger.info(f"Found {decision_count} agent decision records")
             except Exception as e:
                 logger.error(f"Error reading agent decisions: {e}")
                 
@@ -88,18 +88,18 @@ class Lab2DataFlowVerifier:
             if integration_status["submissions_available"]:
                 accounts_file = self.lab1_submissions / "accounts.json"
                 df_submissions = pd.read_json(accounts_file)
-                logger.info(f"✅ Submissions loaded: {len(df_submissions)} rows, {len(df_submissions.columns)} columns")
+                logger.info(f"Submissions loaded: {len(df_submissions)} rows, {len(df_submissions.columns)} columns")
             
             # Test decisions loading if available
             if integration_status["agent_decisions_available"]:
                 decisions_file = self.lab1_outputs / "agent_decisions.jsonl"
                 df_decisions = pd.read_json(decisions_file, lines=True)
-                logger.info(f"✅ Agent decisions loaded: {len(df_decisions)} rows, {len(df_decisions.columns)} columns")
+                logger.info(f"Agent decisions loaded: {len(df_decisions)} rows, {len(df_decisions.columns)} columns")
                 
                 # Test join capability
                 if integration_status["submissions_available"]:
                     merged_df = pd.merge(df_submissions, df_decisions, on='account_id', how='inner')
-                    logger.info(f"✅ Data join successful: {len(merged_df)} records")
+                    logger.info(f"Data join successful: {len(merged_df)} records")
             
             return True
             
@@ -127,7 +127,7 @@ class Lab2DataFlowVerifier:
             if not path.exists():
                 logger.warning(f"Notebook dependency missing: {path}")
                 
-        logger.info(f"✅ Notebook found and dependencies checked: {notebook_path}")
+        logger.info(f"Notebook found and dependencies checked: {notebook_path}")
         return True
         
     def generate_verification_report(self, integration_status: dict, data_loading_ok: bool, notebook_ok: bool):
@@ -168,7 +168,7 @@ class Lab2DataFlowVerifier:
         with open(report_file, 'w') as f:
             json.dump(report, f, indent=2)
             
-        logger.info(f"✅ Verification report saved: {report_file}")
+        logger.info(f"Verification report saved: {report_file}")
         return report
         
     def run_verification(self):
@@ -188,32 +188,32 @@ class Lab2DataFlowVerifier:
         print("LAB 2: FABRIC IQ - DATA FLOW VERIFICATION")
         print("="*60)
         
-        print(f"\n🔗 Lab 1 Integration:")
-        print(f"   Accessible: {'✅' if integration_status['lab1_accessible'] else '❌'}")
-        print(f"   Submissions: {'✅' if integration_status['submissions_available'] else '❌'}")
-        print(f"   Agent Decisions: {'✅' if integration_status['agent_decisions_available'] else '❌'}")
+        print(f"\nLab 1 Integration:")
+        print(f"   Accessible: {'PASSED' if integration_status['lab1_accessible'] else 'FAILED'}")
+        print(f"   Submissions: {'PASSED' if integration_status['submissions_available'] else 'FAILED'}")
+        print(f"   Agent Decisions: {'PASSED' if integration_status['agent_decisions_available'] else 'FAILED'}")
         print(f"   Data Quality: {integration_status['data_quality']}")
         
-        print(f"\n📊 Analytics Pipeline:")
-        print(f"   Data Loading: {'✅' if data_loading_ok else '❌'}")
-        print(f"   Notebook Ready: {'✅' if notebook_ok else '❌'}")
+        print(f"\nAnalytics Pipeline:")
+        print(f"   Data Loading: {'PASSED' if data_loading_ok else 'FAILED'}")
+        print(f"   Notebook Ready: {'PASSED' if notebook_ok else 'FAILED'}")
         
-        print(f"\n💡 Recommendations:")
+        print(f"\nRecommendations:")
         for rec in report['recommendations']:
             print(f"   • {rec}")
             
-        print(f"\n🚀 Next Steps:")
+        print(f"\nNext Steps:")
         for step in report['next_steps']:
             print(f"   • {step}")
             
         # Overall status
         if all([integration_status['lab1_accessible'], data_loading_ok, notebook_ok]):
             if integration_status['data_quality'] == 'excellent':
-                print(f"\n🎉 Lab 2 verification PASSED - Ready for full analytics!")
+                print(f"\nSUCCESS: Lab 2 verification PASSED - Ready for full analytics!")
             else:
-                print(f"\n⚠️  Lab 2 verification PARTIAL - Can proceed with synthetic data")
+                print(f"\nWARNING: Lab 2 verification PARTIAL - Can proceed with synthetic data")
         else:
-            print(f"\n❌ Lab 2 verification FAILED - Address issues before proceeding")
+            print(f"\nFAILED: Lab 2 verification FAILED - Address issues before proceeding")
 
 def main():
     """Main execution function."""

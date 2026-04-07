@@ -140,10 +140,10 @@ class SemanticModelBuilder:
             if Path(model_file).exists():
                 with open(model_file, 'r') as f:
                     model = json.load(f)
-                    logger.info(f"✅ {model['name']}: {len(model['tables'])} tables, "
+                    logger.info(f"{model['name']}: {len(model['tables'])} tables, "
                               f"{sum(len(t.get('measures', [])) for t in model['tables'])} measures")
             else:
-                logger.warning(f"❌ Model file not found: {model_file}")
+                logger.warning(f"Model file not found: {model_file}")
                 
     def deploy_to_fabric(self):
         """Deploy semantic models to Fabric workspace."""
@@ -163,7 +163,7 @@ def main():
     builder.validate_models()
     builder.deploy_to_fabric()
     
-    print("✅ Lab 2 - Semantic models created successfully")
+    print("Lab 2 - Semantic models created successfully")
     print("Next: Run 04_build_risk_dashboards.py to create Power BI dashboards")
 
 if __name__ == "__main__":

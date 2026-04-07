@@ -226,9 +226,9 @@ class TeamsIntegration:
         validation_results = {}
         for file_path in required_files:
             if Path(file_path).exists():
-                validation_results[file_path] = "✅ Configuration file created"
+                validation_results[file_path] = "Configuration file created"
             else:
-                validation_results[file_path] = "❌ Configuration file missing"
+                validation_results[file_path] = "Configuration file missing"
                 
         for file_path, status in validation_results.items():
             logger.info(f"{Path(file_path).name}: {status}")
@@ -243,7 +243,7 @@ def main():
     teams.configure_bot_integration()
     teams.validate_integration()
     
-    print("✅ Lab 3 - Teams integration configured successfully")
+    print("Lab 3 - Teams integration configured successfully")
     print("Next: Run 03_deploy_sharepoint_workflows.py to set up document workflows")
 
 if __name__ == "__main__":

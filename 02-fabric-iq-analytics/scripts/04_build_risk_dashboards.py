@@ -135,7 +135,7 @@ def main():
     builder.create_operational_dashboard()
     builder.deploy_dashboards()
     
-    print("✅ Lab 2 - Risk dashboards created successfully")
+    print("Lab 2 - Risk dashboards created successfully")
     print("Next: Run 05_deploy_predictive_models.py to implement ML models")
 
 if __name__ == "__main__":

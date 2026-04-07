@@ -220,7 +220,7 @@ async def main():
     # Save audit trail
     agent.save_decision_audit_trail(decision, sample_application['id'])
     
-    print("✅ Lab 4 - Super Underwriter Agent demonstration completed")
+    print("Lab 4 - Super Underwriter Agent demonstration completed")
     print(f"Decision: {decision['overall_recommendation']} (confidence: {decision['composite_confidence']:.1%})")
     print("Next: Run 03_validate_integration_health.py for complete system validation")
 

@@ -32,7 +32,7 @@ class FabricWorkspaceManager:
         
     def setup_workspace(self):
         """Setup or validate Fabric workspace configuration"""
-        print(f\"🏗️  Setting up Fabric workspace: {self.workspace_id}\")\
+        print(f"Setting up Fabric workspace: {self.workspace_id}")
         
         # TODO: Implement Fabric API calls when SDK is available
         # For now, provide setup instructions
@@ -91,7 +91,7 @@ class FabricWorkspaceManager:
         
     def configure_data_sources(self):
         \"\"\"Configure data source connections for Lab 1 integration\"\"\"
-        print(\"🔗 Configuring data source connections...\")\
+        print("Configuring data source connections...")
         
         connections = {
             \"azure_blob_storage\": {

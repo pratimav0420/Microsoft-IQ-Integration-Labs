@@ -311,36 +311,36 @@ class Lab3Verifier:
         print("LAB 3: WORK IQ AUTOMATION - VERIFICATION SUMMARY")
         print("="*70)
         
-        print(f"\\n📁 Lab 3 Structure:")
-        print(f"   Scripts Complete: {'✅' if structure_check['scripts_complete'] else '❌'}")
-        print(f"   Templates Generated: {'✅' if structure_check['templates_generated'] else '❌'}")
+        print(f"\nLab 3 Structure:")
+        print(f"   Scripts Complete: {'PASSED' if structure_check['scripts_complete'] else 'FAILED'}")
+        print(f"   Templates Generated: {'PASSED' if structure_check['templates_generated'] else 'FAILED'}") 
         
-        print(f"\\n🔗 Cross-Lab Integration:")
-        print(f"   Lab 1 Integration: {'✅' if integration_check['lab1_accessible'] else '❌'}")
-        print(f"   Lab 2 Integration: {'✅' if integration_check['lab2_accessible'] else '❌'}")
+        print(f"\nCross-Lab Integration:")
+        print(f"   Lab 1 Integration: {'PASSED' if integration_check['lab1_accessible'] else 'FAILED'}")
+        print(f"   Lab 2 Integration: {'PASSED' if integration_check['lab2_accessible'] else 'FAILED'}")
         print(f"   Data Quality: {integration_check['integration_quality']}")
         
-        print(f"\\n🏢 Microsoft 365 Configuration:")
-        print(f"   Environment Variables: {'✅' if m365_check['environment_variables_set'] else '❌'}")
-        print(f"   Teams Templates: {'✅' if m365_check['teams_templates_ready'] else '❌'}")
-        print(f"   Email Templates: {'✅' if m365_check['email_templates_ready'] else '❌'}")
+        print(f"\nMicrosoft 365 Configuration:")
+        print(f"   Environment Variables: {'PASSED' if m365_check['environment_variables_set'] else 'FAILED'}")  
+        print(f"   Teams Templates: {'PASSED' if m365_check['teams_templates_ready'] else 'FAILED'}")
+        print(f"   Email Templates: {'PASSED' if m365_check['email_templates_ready'] else 'FAILED'}") 
         
-        print(f"\\n🔄 Workflow Orchestration:")
-        print(f"   Business Rules: {'✅' if workflow_check['business_rules_defined'] else '❌'}")
-        print(f"   Integration Flows: {'✅' if workflow_check['integration_flows_configured'] else '❌'}")
-        print(f"   Error Handling: {'✅' if workflow_check['error_handling_implemented'] else '❌'}")
+        print(f"\nWorkflow Orchestration:")
+        print(f"   Business Rules: {'PASSED' if workflow_check['business_rules_defined'] else 'FAILED'}")
+        print(f"   Integration Flows: {'PASSED' if workflow_check['integration_flows_configured'] else 'FAILED'}")
+        print(f"   Error Handling: {'PASSED' if workflow_check['error_handling_implemented'] else 'FAILED'}")
         
-        print(f"\\n📊 Overall Assessment:")
+        print(f"\nOverall Assessment:")
         print(f"   Readiness Score: {report['overall_assessment']['readiness_score']:.1f}%")
         print(f"   Status: {report['overall_assessment']['status']}")
         
         if report["overall_assessment"]["critical_issues"]:
-            print(f"\\n❌ Critical Issues:")
+            print(f"\nCRITICAL ISSUES:")
             for issue in report["overall_assessment"]["critical_issues"]:
                 print(f"   • {issue}")
                 
         if report["overall_assessment"]["recommendations"]:
-            print(f"\\n💡 Recommendations:")
+            print(f"\nRECOMMENDATIONS:")
             for rec in report["overall_assessment"]["recommendations"]:
                 print(f"   • {rec}")
 

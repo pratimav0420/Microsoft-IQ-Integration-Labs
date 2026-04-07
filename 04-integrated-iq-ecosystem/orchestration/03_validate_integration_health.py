@@ -228,17 +228,17 @@ async def main():
     # Generate comprehensive report
     report = validator.generate_validation_report(validations)
     
-    print("✅ Lab 4 - Integration health validation completed")
+    print("Lab 4 - Integration health validation completed")
     print(f"Overall System Status: {report['overall_status'].upper()}")
     print(f"Platforms Validated: {report['summary']['platforms_validated']}")
     print(f"Integration Points Verified: {report['summary']['integration_points_verified']}")
     
     if report['overall_status'] == 'healthy':
-        print("\n🎉 CONGRATULATIONS! 🎉")
+        print("\nCONGRATULATIONS!")
         print("Your Microsoft IQ Integration Lab is complete!")
         print("All three platforms are successfully integrated and operational.")
     else:
-        print("\n⚠️  Integration issues detected. Check the validation report for details.")
+        print("\nWARNING: Integration issues detected. Check the validation report for details.")
 
 if __name__ == "__main__":
     asyncio.run(main())

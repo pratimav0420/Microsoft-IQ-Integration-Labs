@@ -47,7 +47,7 @@ def save_agent_decision(account_id: str, query: str, response: str, metadata: di
     with open(decisions_file, "a") as f:
         f.write(json.dumps(decision_record) + "\n")
     
-    print(f"💾 Saved decision data for {account_id}")
+    print(f"Saved decision data for {account_id}")
 
 def extract_risk_level(response_text: str) -> str:
     """Extract risk level from agent response for analytics."""
@@ -127,7 +127,7 @@ accounts_file = Path(__file__).parent.parent / "submissions" / "accounts.json"
 with open(accounts_file) as f:
     accounts = json.load(f)
 
-print("🤖 Running Foundry IQ Demo Queries")
+print("Running Foundry IQ Demo Queries")
 if DEMO_MODE:
     print("   (Demo Mode - Synthetic Responses)")
 print("=" * 50)
@@ -187,10 +187,10 @@ for account in accounts:
     # Save response for Lab 2 analytics (both real and demo mode)
     save_agent_decision(account_id, prompt, response_text, metadata)
     
-    print(f"📊 Agent Response for {account_id}:")
+    print(f"Agent Response for {account_id}:"):
     print("-" * 40)
     print(response_text)
     print("\n" + "=" * 50)
 
 print(f"\n✅ Demo completed! Agent decisions saved to {output_dir}/agent_decisions.jsonl")
-print("🔗 This data will feed into Lab 2: Fabric IQ Analytics")
+print("This data will feed into Lab 2: Fabric IQ Analytics")

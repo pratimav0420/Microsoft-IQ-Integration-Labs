@@ -199,7 +199,7 @@ def main():
     gateway.setup_cross_platform_routing()
     gateway.deploy_gateway()
     
-    print("✅ Lab 4 - Unified API gateway configured successfully")
+    print("Lab 4 - Unified API gateway configured successfully")
     print("Next: Deploy super underwriter agent with unified-agents/super_underwriter_agent.py")
 
 if __name__ == "__main__":
