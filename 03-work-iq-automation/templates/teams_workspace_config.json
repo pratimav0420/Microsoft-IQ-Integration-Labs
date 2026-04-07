@@ -1,0 +1,40 @@
+{
+  "workspace_template": {
+    "displayName": "AI Underwriting Hub",
+    "description": "Automated workspace for AI-powered underwriting processes",
+    "visibility": "Private",
+    "channels": [
+      {
+        "displayName": "Risk Assessment Alerts", 
+        "description": "High-priority risk notifications from Foundry IQ agents"
+      },
+      {
+        "displayName": "Analytics Insights",
+        "description": "Business intelligence updates from Fabric IQ platform"
+      },
+      {
+        "displayName": "Case Collaboration",
+        "description": "Team collaboration for complex underwriting cases"
+      }
+    ],
+    "apps": [
+      {
+        "name": "AI Underwriting Bot",
+        "description": "Intelligent assistant for underwriting queries and status updates"
+      }
+    ]
+  },
+  "notification_templates": {
+    "high_risk_alert": {
+      "type": "AdaptiveCard",
+      "title": "High Risk Application Detected",
+      "urgency": "high",
+      "actions": ["Review Application", "Escalate to Senior Underwriter"]
+    },
+    "analytics_update": {
+      "type": "MessageCard", 
+      "title": "Analytics Insight Available",
+      "urgency": "medium"
+    }
+  }
+}

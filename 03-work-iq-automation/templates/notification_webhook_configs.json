@@ -1,0 +1,30 @@
+{
+  "risk_alerts": {
+    "name": "High Risk Application Webhook",
+    "description": "Receives notifications when risk score exceeds threshold",
+    "targetChannel": "Risk Assessment Alerts",
+    "triggerConditions": {
+      "riskScore": ">= 0.8",
+      "responseTime": "immediate"
+    }
+  },
+  "agent_performance": {
+    "name": "Agent Performance Webhook",
+    "description": "Updates on agent decision confidence and processing metrics",
+    "targetChannel": "Agent Performance",
+    "triggerConditions": {
+      "confidence": "< 0.7",
+      "processingTime": "> 5000",
+      "responseTime": "hourly"
+    }
+  },
+  "new_submissions": {
+    "name": "New Application Webhook",
+    "description": "Notifications for new underwriting submissions with initial AI analysis",
+    "targetChannel": "New Applications",
+    "triggerConditions": {
+      "newSubmission": true,
+      "responseTime": "immediate"
+    }
+  }
+}

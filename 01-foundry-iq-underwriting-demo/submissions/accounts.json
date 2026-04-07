@@ -1,0 +1,74 @@
+[
+  {
+    "account_id": "SMB-GLP-001",
+    "named_insured": "Northside Plumbing LLC",
+    "naics": "238220",
+    "operations": "Residential + light commercial plumbing; occasional hot work (soldering).",
+    "states": [
+      "PA"
+    ],
+    "gl_revenue_usd": 2400000,
+    "wc_payroll_usd": 1150000,
+    "property": {
+      "address": "Allentown, PA",
+      "building_type": "1-story masonry",
+      "year_built": 1988,
+      "sprinklers": "Partial",
+      "roof": "Modified bitumen (2018)",
+      "distance_to_fire_station_miles": 2.1,
+      "flood_zone_hint": "Moderate (verify via FEMA map)"
+    },
+    "loss_runs": [
+      {
+        "year": 2023,
+        "line": "WC",
+        "count": 2,
+        "paid_usd": 42000,
+        "notes": "Strains/sprains; improved lifting training."
+      },
+      {
+        "year": 2022,
+        "line": "GL",
+        "count": 1,
+        "paid_usd": 9500,
+        "notes": "Property damage (water leak)."
+      }
+    ]
+  },
+  {
+    "account_id": "SMB-WC-002",
+    "named_insured": "GreenFork Foods Inc.",
+    "naics": "722513",
+    "operations": "Small restaurant with delivery; knives, slips/trips, burns exposure.",
+    "states": [
+      "CA"
+    ],
+    "gl_revenue_usd": 1800000,
+    "wc_payroll_usd": 900000,
+    "property": {
+      "address": "Sacramento, CA",
+      "building_type": "Tenant-occupied strip mall unit",
+      "year_built": 2006,
+      "sprinklers": "Yes",
+      "roof": "N/A (tenant)",
+      "distance_to_fire_station_miles": 1.4,
+      "flood_zone_hint": "Unknown (verify via FEMA map)"
+    },
+    "loss_runs": [
+      {
+        "year": 2023,
+        "line": "WC",
+        "count": 5,
+        "paid_usd": 68000,
+        "notes": "Cuts + slip injuries; no formal slip program."
+      },
+      {
+        "year": 2022,
+        "line": "WC",
+        "count": 3,
+        "paid_usd": 21000,
+        "notes": "Minor burns; improved PPE needed."
+      }
+    ]
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "integration_monitoring": {
+    "name": "Microsoft IQ Integration Ecosystem Dashboard",
+    "description": "Unified monitoring for Foundry IQ, Fabric IQ, and Work IQ integration",
+    "refresh_interval": "5 minutes",
+    "alert_thresholds": {
+      "response_time_warning": "2 seconds",
+      "response_time_critical": "5 seconds", 
+      "error_rate_warning": "5%",
+      "error_rate_critical": "10%",
+      "availability_warning": "99.5%",
+      "availability_critical": "99.0%"
+    }
+  },
+  "monitoring_components": [
+    {
+      "name": "Foundry IQ Health",
+      "metrics": [
+        "Knowledge base query response time",
+        "Agent decision confidence scores",
+        "Document retrieval success rate",
+        "Citation generation accuracy"
+      ],
+      "data_source": "foundry_telemetry_endpoint"
+    },
+    {
+      "name": "Fabric IQ Analytics",
+      "metrics": [
+        "Lakehouse data ingestion rate",
+        "Semantic model query performance",
+        "Dashboard rendering time",
+        "Predictive model accuracy"
+      ],
+      "data_source": "fabric_analytics_endpoint"
+    },
+    {
+      "name": "Work IQ Productivity",
+      "metrics": [
+        "Graph API call success rate",
+        "Teams notification delivery time",
+        "Workflow completion rate", 
+        "Email automation success rate"
+      ],
+      "data_source": "work_telemetry_endpoint"
+    },
+    {
+      "name": "Cross-Platform Integration",
+      "metrics": [
+        "API gateway throughput",
+        "Event streaming latency",
+        "Unified agent decision time",
+        "End-to-end workflow completion time"
+      ],
+      "data_source": "integration_telemetry_endpoint"
+    }
+  ],
+  "business_kpis": [
+    {
+      "name": "Decision Quality",
+      "description": "Average confidence score of unified agent decisions",
+      "target": "> 85%"
+    },
+    {
+      "name": "Process Efficiency",
+      "description": "Time reduction in underwriting process",
+      "target": "> 40% improvement"
+    },
+    {
+      "name": "User Adoption", 
+      "description": "Percentage of workflows using integrated intelligence",
+      "target": "> 80% adoption"
+    },
+    {
+      "name": "System Reliability",
+      "description": "Overall system availability",
+      "target": "> 99.5% uptime"
+    }
+  ]
+}

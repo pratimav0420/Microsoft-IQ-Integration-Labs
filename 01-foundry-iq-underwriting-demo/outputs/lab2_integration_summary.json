@@ -1,0 +1,25 @@
+{
+  "lab1_status": "ready_for_lab2",
+  "submissions": {
+    "count": 2,
+    "file": "C:\\Users\\prvalava\\Documents\\myrepos\\Microsoft-IQ-Integration-Labs\\01-foundry-iq-underwriting-demo\\submissions\\accounts.json",
+    "industries": [
+      "722513",
+      "238220"
+    ],
+    "revenue_range": {
+      "min": 1800000,
+      "max": 2400000
+    }
+  },
+  "agent_decisions": {
+    "count": 2,
+    "file": "C:\\Users\\prvalava\\Documents\\myrepos\\Microsoft-IQ-Integration-Labs\\01-foundry-iq-underwriting-demo\\outputs\\agent_decisions.jsonl",
+    "status": "available"
+  },
+  "integration_points": {
+    "lab2_notebook": "02-fabric-iq-analytics/notebooks/Risk_Analysis_Exploration_Complete.ipynb",
+    "lab2_ingestion": "02-fabric-iq-analytics/scripts/02_ingest_underwriting_data.py",
+    "data_flow": "Lab1 outputs -> Lab2 analytics -> Lab3 workflows -> Lab4 integration"
+  }
+}

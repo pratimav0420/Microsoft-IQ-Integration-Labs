@@ -1,0 +1,31 @@
+{
+  "displayName": "AI Underwriting Hub",
+  "description": "AI-powered underwriting collaboration workspace with intelligent automation",
+  "visibility": "Private",
+  "memberSettings": {
+    "allowCreateUpdateChannels": true,
+    "allowAddRemoveApps": true
+  },
+  "messagingSettings": {
+    "allowUserEditMessages": true,
+    "allowUserDeleteMessages": true
+  },
+  "channels": [
+    {
+      "displayName": "Risk Assessment Alerts",
+      "description": "Automated notifications for high-risk applications requiring immediate attention"
+    },
+    {
+      "displayName": "Agent Performance",
+      "description": "Real-time analytics and performance metrics from Foundry IQ agents"
+    },
+    {
+      "displayName": "Compliance Updates",
+      "description": "Regulatory changes and compliance requirement notifications"
+    },
+    {
+      "displayName": "New Applications",
+      "description": "Intake channel for new underwriting submissions with AI analysis"
+    }
+  ]
+}

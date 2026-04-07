@@ -1,0 +1,25 @@
+{
+  "botId": "underwriting-assistant-bot",
+  "name": "AI Underwriting Assistant",
+  "description": "Intelligent bot providing real-time underwriting insights and decision support",
+  "capabilities": [
+    "Risk assessment queries",
+    "Policy document search",
+    "Compliance validation",
+    "Performance analytics"
+  ],
+  "commands": [
+    {
+      "command": "assess",
+      "description": "Get risk assessment for application ID"
+    },
+    {
+      "command": "search",
+      "description": "Search knowledge base for specific information"
+    },
+    {
+      "command": "status",
+      "description": "Get current system status and metrics"
+    }
+  ]
+}

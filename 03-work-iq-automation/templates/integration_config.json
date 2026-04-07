@@ -1,0 +1,129 @@
+{
+  "metadata": {
+    "deployment_timestamp": "2026-04-06T21:37:44.496726",
+    "source_labs": [
+      "foundry_iq",
+      "fabric_iq"
+    ],
+    "target_platforms": [
+      "teams",
+      "outlook",
+      "sharepoint"
+    ]
+  },
+  "data_flows": [
+    {
+      "name": "Foundry to Teams Flow",
+      "description": "Route agent decisions to appropriate Teams channels",
+      "source": "foundry_iq_decision_endpoint",
+      "source_format": "jsonl",
+      "destination": "teams_webhook_endpoint",
+      "transformation": "risk_assessment_to_teams_card",
+      "trigger_conditions": {
+        "risk_assessment": [
+          "high",
+          "medium"
+        ],
+        "confidence_threshold": 0.7
+      },
+      "sample_data": [
+        {
+          "timestamp": "2026-04-06T21:28:24.983721",
+          "account_id": "SMB-GLP-001",
+          "agent_name": "uw-foundryiq-demo-synthetic",
+          "query": "Underwriting analysis for submission SMB-GLP-001",
+          "response": "\n**Underwriting Analysis for SMB-GLP-001 - Northside Plumbing LLC**\n\n**1. Risk Assessment Summary:**\n- Industry: General Business\n- Revenue: $2,400,000\n- Risk Level: LOW\n\n**2. Key Risk Drivers:**\n- Standard industry risk profile\n\n**3. Top Underwriting Questions:**\n- Recent claims history and loss experience\n- Current safety protocols and training programs\n- Subcontractor management practices\n- Geographic exposure analysis\n- Equipment and property valuations\n\n**4. Provisional Recommendation: ACCEPT**\nRationale: Low risk profile with standard underwriting guidelines\n\n**Citations:**\n[1] Industry Risk Guidelines - Construction Safety Standards\n[2] Commercial GL Underwriting Manual - Revenue-Based Risk Factors\n[3] Regional Risk Assessment Database - Geographic Considerations\n",
+          "decision_confidence": 0.8656947982782677,
+          "processing_time_ms": 287,
+          "knowledge_sources_used": 5,
+          "citations_generated": 2,
+          "risk_assessment": "low"
+        },
+        {
+          "timestamp": "2026-04-06T21:28:24.989888",
+          "account_id": "SMB-WC-002",
+          "agent_name": "uw-foundryiq-demo-synthetic",
+          "query": "Underwriting analysis for submission SMB-WC-002",
+          "response": "\n**Underwriting Analysis for SMB-WC-002 - GreenFork Foods Inc.**\n\n**1. Risk Assessment Summary:**\n- Industry: General Business\n- Revenue: $1,800,000\n- Risk Level: LOW\n\n**2. Key Risk Drivers:**\n- Standard industry risk profile\n\n**3. Top Underwriting Questions:**\n- Recent claims history and loss experience\n- Current safety protocols and training programs\n- Subcontractor management practices\n- Geographic exposure analysis\n- Equipment and property valuations\n\n**4. Provisional Recommendation: ACCEPT**\nRationale: Low risk profile with standard underwriting guidelines\n\n**Citations:**\n[1] Industry Risk Guidelines - Construction Safety Standards\n[2] Commercial GL Underwriting Manual - Revenue-Based Risk Factors\n[3] Regional Risk Assessment Database - Geographic Considerations\n",
+          "decision_confidence": 0.8735306155700002,
+          "processing_time_ms": 308,
+          "knowledge_sources_used": 4,
+          "citations_generated": 2,
+          "risk_assessment": "low"
+        }
+      ]
+    },
+    {
+      "name": "Fabric to Email Flow",
+      "description": "Send analytics insights via email notifications",
+      "source": "fabric_analytics_alert",
+      "source_format": "json",
+      "destination": "outlook_automation",
+      "transformation": "analytics_insight_to_email",
+      "trigger_conditions": {
+        "data_quality": "excellent",
+        "verification_status": "passed"
+      },
+      "sample_data": [
+        {
+          "verification_timestamp": "2026-04-06T21:29:01.595870",
+          "lab1_integration": {
+            "lab1_accessible": true,
+            "submissions_available": true,
+            "agent_decisions_available": true,
+            "data_quality": "excellent",
+            "submissions_count": 2,
+            "decisions_count": 2
+          },
+          "data_loading_test": {
+            "status": "passed",
+            "pandas_compatible": true
+          },
+          "notebook_compatibility": {
+            "status": "passed",
+            "notebook_accessible": true
+          },
+          "recommendations": [
+            "Proceed with full Lab 2 analytics using actual agent decisions"
+          ],
+          "next_steps": [
+            "Run Risk_Analysis_Exploration_Complete.ipynb notebook"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cross-Lab Performance Flow",
+      "description": "Monitor performance metrics across Labs 1-2",
+      "source": "multi_lab_metrics",
+      "destination": "teams_performance_dashboard",
+      "aggregation": "real_time",
+      "metrics": [
+        "processing_time",
+        "confidence_scores",
+        "decision_distribution"
+      ]
+    }
+  ],
+  "authentication": {
+    "method": "managed_identity",
+    "scopes": [
+      "https://graph.microsoft.com/.default"
+    ],
+    "fallback": "client_credentials"
+  },
+  "error_handling": {
+    "retry_policy": "exponential_backoff",
+    "max_retries": 3,
+    "timeout_seconds": 30,
+    "dead_letter_queue": "teams_admin_channel"
+  },
+  "monitoring": {
+    "health_check_interval": "5_minutes",
+    "metrics_collection": "enabled",
+    "alert_thresholds": {
+      "failure_rate": 0.1,
+      "response_time": "10_seconds"
+    }
+  }
+}

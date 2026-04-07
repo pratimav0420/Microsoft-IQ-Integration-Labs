@@ -1,0 +1,13 @@
+{
+  "high_risk_escalation": {
+    "subject": "HIGH PRIORITY: Risk Assessment Review Required - Application {{account_id}}",
+    "body_html": "\n                <h2 style=\"color: #d73502;\">High Risk Application Alert</h2>\n                \n                <div style=\"background-color: #f8f4f4; padding: 15px; border-left: 4px solid #d73502;\">\n                    <h3>Application Details</h3>\n                    <ul>\n                        <li><strong>Application ID:</strong> {{account_id}}</li>\n                        <li><strong>Named Insured:</strong> {{named_insured}}</li>\n                        <li><strong>Risk Level:</strong> {{risk_assessment}}</li>\n                        <li><strong>Agent Confidence:</strong> {{decision_confidence}}%</li>\n                        <li><strong>Processing Time:</strong> {{processing_time_ms}}ms</li>\n                    </ul>\n                </div>\n                \n                <h3>Recommended Actions</h3>\n                <ul>\n                    <li>Review agent decision rationale</li>\n                    <li>Validate risk assessment factors</li>\n                    <li>Consider additional underwriting questions</li>\n                    <li>Escalate to senior underwriter if necessary</li>\n                </ul>\n                \n                <p><strong>Next Steps:</strong> Click <a href=\"{{review_link}}\">here</a> to review the full application.</p>\n                ",
+    "priority": "High",
+    "request_delivery_receipt": true
+  },
+  "analytics_summary": {
+    "subject": "Work IQ Analytics Summary - {{date}}",
+    "body_html": "\n                <h2>Work IQ Analytics Summary</h2>\n                \n                <div style=\"background-color: #f0f7ff; padding: 15px;\">\n                    <h3>System Performance Metrics</h3>\n                    <ul>\n                        <li><strong>Total Decisions Processed:</strong> {{total_decisions}}</li>\n                        <li><strong>High Risk Cases:</strong> {{high_risk_count}}</li>\n                        <li><strong>Average Processing Time:</strong> {{avg_processing_time}}ms</li>\n                        <li><strong>Average Confidence:</strong> {{avg_confidence}}%</li>\n                    </ul>\n                </div>\n                \n                <p>Full analytics dashboard available in Teams workspace.</p>\n                ",
+    "priority": "Normal"
+  }
+}

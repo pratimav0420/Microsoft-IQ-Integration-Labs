@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "created_timestamp": "2026-04-06T21:37:44.493470",
+    "lab1_integration": true,
+    "lab2_integration": true,
+    "total_decisions_analyzed": 2,
+    "high_risk_applications": 0
+  },
+  "underwriting_workflow": {
+    "name": "AI-Powered Underwriting Process",
+    "description": "Automated workflow orchestrating Foundry IQ decisions with M365 collaboration",
+    "triggers": [
+      {
+        "source": "foundry_iq_agent",
+        "condition": "new_application_processed",
+        "action": "create_teams_notification",
+        "threshold": "any_decision_confidence < 0.8"
+      },
+      {
+        "source": "fabric_iq_analytics",
+        "condition": "risk_score >= 0.8",
+        "action": "escalate_to_senior_underwriter",
+        "urgency": "high"
+      },
+      {
+        "source": "foundry_iq_agent",
+        "condition": "processing_time > 5000ms",
+        "action": "performance_alert",
+        "notification_channel": "agent_performance"
+      }
+    ],
+    "actions": {
+      "create_teams_notification": {
+        "service": "Microsoft Teams",
+        "channel": "risk_assessment_alerts",
+        "template": "adaptive_card_risk_alert",
+        "participants": [
+          "underwriter",
+          "risk_analyst"
+        ],
+        "include_data": [
+          "account_id",
+          "risk_assessment",
+          "decision_confidence"
+        ]
+      },
+      "escalate_to_senior_underwriter": {
+        "service": "Outlook",
+        "template": "high_risk_escalation_email",
+        "urgency": "high",
+        "attachments": [
+          "agent_decision_summary",
+          "risk_factors"
+        ],
+        "approval_required": true
+      },
+      "performance_alert": {
+        "service": "Teams",
+        "channel": "agent_performance",
+        "alert_type": "performance_degradation",
+        "escalation_after": "3_consecutive_alerts"
+      },
+      "update_sharepoint": {
+        "service": "SharePoint",
+        "action": "create_case_folder",
+        "permissions": "restricted_underwriter_access",
+        "document_templates": [
+          "application_review",
+          "decision_record"
+        ]
+      }
+    }
+  },
+  "compliance_workflow": {
+    "name": "Automated Compliance Monitoring",
+    "triggers": [
+      {
+        "source": "fabric_iq_analytics",
+        "condition": "regulatory_flag_detected",
+        "action": "compliance_review_required"
+      }
+    ],
+    "actions": {
+      "compliance_review_required": {
+        "service": "Teams",
+        "channel": "compliance_updates",
+        "template": "compliance_alert_card",
+        "escalation_time": "24_hours"
+      }
+    }
+  }
+}

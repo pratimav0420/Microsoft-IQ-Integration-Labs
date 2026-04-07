@@ -1,0 +1,55 @@
+# Microsoft Work IQ Automation Lab Requirements
+
+# Microsoft Graph SDK for M365 integration
+msgraph-core>=0.2.2
+msgraph-beta>=1.4.0
+microsoft-kiota-http>=1.3.0
+microsoft-kiota-serialization-json>=1.0.0
+
+# Azure libraries for authentication and services
+azure-identity>=1.15.0
+azure-keyvault-secrets>=4.7.0
+azure-storage-blob>=12.19.0
+
+# Microsoft Teams and Bot Framework integration
+botbuilder-core>=4.15.0
+botbuilder-schema>=4.15.0
+botframework-connector>=4.15.0
+
+# SharePoint and Office 365 integration
+Office365-REST-Python-Client>=2.5.0
+sharepoint-rest-api>=0.7.0
+
+# Workflow automation and HTTP clients
+requests>=2.31.0
+aiohttp>=3.8.0
+httpx>=0.25.0
+
+# Email and Outlook automation
+exchangelib>=5.0.0
+email-validator>=2.1.0
+
+# Configuration and environment management
+python-dotenv>=1.0.0
+PyYAML>=6.0
+
+# JSON validation and data processing
+jsonschema>=4.20.0
+pydantic>=2.5.0
+pandas>=2.0.0
+
+# Templating for notifications and documents
+jinja2>=3.1.0
+python-docx>=1.1.0
+
+# Background processing and queuing
+celery>=5.3.0
+redis>=5.0.0
+
+# Enhanced logging for enterprise workflows
+structlog>=23.2.0
+python-json-logger>=2.0.0
+
+# Cross-lab data integration
+jsonlines>=4.0.0
+openpyxl>=3.1.0
